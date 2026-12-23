@@ -11,8 +11,17 @@ import '../services/motion.dart';
 /// E3. Lobi oda servisini, sonuç ekranı ise onFinished geri çağrısını sağlar.
 class GameScreen extends StatefulWidget {
   final RoomService? room;
+  final bool vibration, sound;
+  final int sensitivity;
   final ValueChanged<MatchResult>? onFinished;
-  const GameScreen({super.key, this.room, this.onFinished});
+  const GameScreen({
+    super.key,
+    this.room,
+    this.onFinished,
+    this.vibration = true,
+    this.sound = true,
+    this.sensitivity = 50,
+  });
   @override
   State<GameScreen> createState() => _GameScreenState();
 }
@@ -39,7 +48,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     final s = game.state;
     if (s.hp < health) {
       red = true;
-      HapticFeedback.mediumImpact();
+      if (widget.vibration) HapticFeedback.mediumImpact();
       damage?.cancel();
       damage = Timer(const Duration(milliseconds: 350), () {
         if (mounted) setState(() => red = false);
@@ -101,8 +110,12 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     setState(
       () =>
           target = Offset(
-            (target.dx + x).clamp(-.6, .6).toDouble(),
-            (target.dy + y).clamp(-.48, .48).toDouble(),
+            (target.dx + x * (0.5 + widget.sensitivity / 100))
+                .clamp(-.6, .6)
+                .toDouble(),
+            (target.dy + y * (0.5 + widget.sensitivity / 100))
+                .clamp(-.48, .48)
+                .toDouble(),
           ),
     );
   }
@@ -150,6 +163,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     final now = clock.elapsedMilliseconds;
     if (now - last < 310) return;
     last = now;
+    if (widget.sound) SystemSound.play(SystemSoundType.click);
     game.send('fire', hit: hit);
     if (hit)
       setState(() => target = Offset(game.state.ammo.isEven ? 0.4 : -0.4, .18));

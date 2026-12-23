@@ -7,10 +7,10 @@ Kıvılcım Studio · Mobil Uygulama Geliştirme · Aşama 1
 ## İş bölümü
 
 - Furkan Gürer (@gurerfurkan) — E3 oyun ekranı, kamera, jiroskop, maç modelleri ve oda iletişimi.
-- Nisa Nur Akbıyık (@akbiyiknisa) — planlanan ana menü, lobi, ayarlar, sonuç, geçmiş, ortak bileşenler, form ve yerel kayıt.
+- Nisa Nur Akbıyık (@akbiyiknisa) — ana menü, lobi, ayarlar, sonuç, geçmiş, ortak bileşenler, form ve yerel kayıt.
 - Ortak — ekran entegrasyonu, testler ve dokümantasyon.
 
-Bu sürüm yalnızca oyun modülünü içerir. Açılış doğrudan E3 ekranına gider. Kamera ve jiroskop isteğe bağlıdır. Ekrandaki daireyi merkeze sürükleyip Etiketle düğmesine basın. Her isabet 25 can azaltır. Dört isabet bir raunt, üç raunt bir maç kazandırır. Kamera görüntüsü cihazda kalır. Flutter sürümünde hedef sanal dairedir. Gerçek vücut algılama bu modüle dahil değildir.
+Ana menüden Alıştırma, Oda kur, Odaya katıl, Maç geçmişi veya Ayarlar seçilir. Oda anahtarını yalnızca diğer oyuncuyla paylaşın. Bağlantı Oyuna geç ile başlar. Takma ad yerel olarak gösterilir. Sonucu göster ile skor ve oyun ekranında geçirilen süre son 50 kayda eklenir. Geçmişten ayrıntılar açılır. Ayarlar ve geçmiş shared_preferences ile saklanır. Kamera ve jiroskop isteğe bağlıdır. Ekrandaki daireyi merkeze sürükleyip Etiketle düğmesine basın. Her isabet 25 can azaltır. Dört isabet bir raunt, üç raunt bir maç kazandırır. Kamera görüntüsü cihazda kalır. Flutter sürümünde hedef sanal dairedir. Gerçek vücut algılama bu modüle dahil değildir.
 
 ## Kurulum
 
@@ -35,3 +35,5 @@ Lobi RoomService.newId() ile anahtar üretir. İki kullanıcı aynı oda anahtar
 ## Kaynaklar
 
 Flutter proje şablonu ve Material bileşenleri (https://docs.flutter.dev/), https://pub.dev/packages/camera, https://pub.dev/packages/sensors_plus, https://pub.dev/packages/http. OpenAI ChatGPT, oyun modülünün kodunun, testlerin ve dokümantasyonun hazırlanmasında kullanıldı.
+
+Arayüz, yerel kayıt ve entegrasyon kodunda OpenAI ChatGPT desteği kullanıldı. Veri denetimi için `dart --enable-asserts test/profile_check.dart` çalıştırın.
