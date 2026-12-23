@@ -17,11 +17,14 @@ Bu sürüm yalnızca oyun modülünü içerir. Açılış doğrudan E3 ekranına
 Flutter 3.29.3 ve Dart 3.7.2 ile hazırlanmıştır. Android SDK veya iOS için macOS ve Xcode gerekir.
 
 ```sh
+dart tool/setup.dart
 flutter pub get
 flutter analyze
 flutter test
 flutter run
 ```
+
+İlk komut, eksik Android ve iOS şablonlarını üretip kamera ve hareket izinlerini ekler. Mevcut platform klasörlerine dokunmaz.
 
 Varsayılan alıştırma ağ bağlantısı gerektirmez. İki cihazda aynı yeni 32 karakterlik küçük harfli onaltılık anahtarı kullanarak çevrimiçi deneme için `flutter run --dart-define=ROOM_KEY=...` çalıştırın. Üç noktanın yerine oda anahtarınızı yazın. Anahtarı Git'e eklemeyin. İki cihazda Hazırım'a dokunun. Sunucuya HTTPS POST /game üzerinden yalnızca oda anahtarı, geçici oyuncu kimliği, eylem ve isabet bilgisi gider. Sunucu mermi, can ve skoru günceller. İlk sürümde isabeti istemci bildirir.
 
