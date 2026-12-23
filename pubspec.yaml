@@ -1,0 +1,17 @@
+name: kivilcim_ar
+description: Kıvılcım AR oyun ekranı ve oda bağlantısı
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: '>=3.7.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.11.1
+  sensors_plus: ^6.1.1
+  http: ^1.3.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
